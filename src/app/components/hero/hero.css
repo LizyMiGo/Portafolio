@@ -1,0 +1,7 @@
+.scallop {
+  height: 2rem;
+  background-color: var(--color-cream);
+  background-repeat: repeat-x;
+  background-size: 10rem 2rem;
+  background-image: radial-gradient(ellipse 5rem 2rem at 50% 100%, var(--color-ink) 100%, transparent 100%);
+}

@@ -1,0 +1,37 @@
+<section class="bg-cream px-6 pt-16 pb-0 text-center">
+  <p class="font-mono text-sm text-ink/70">Hi! I&rsquo;m Joana</p>
+
+  <h1 class="mx-auto mt-8 max-w-3xl text-4xl leading-tight font-bold sm:text-5xl">
+    <span class="text-rose">Lorem ipsum dolor sit amet, </span
+    ><span class="text-sage">consectetur adipiscing elit. </span
+    ><span class="text-ink">Vivamus mattis est sed velit facilisis, suscipit tincidunt ligula sodales.</span>
+  </h1>
+
+  <p class="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-ink/80">
+    Phasellus quis sapien ac velit ornare vehicula. Mauris egestas nisi erat, vel dictum nibh dictum
+    venenatis. Sed quis commodo sem. Vivamus tincidunt, orci quis porta tempor, orci lorem condimentum
+    augue, eget egestas magna risus at ante.
+  </p>
+
+  <button
+    type="button"
+    class="mt-10 rounded-full bg-rose px-8 py-3 font-mono text-sm text-cream transition-opacity hover:opacity-90"
+  >
+    Resume
+  </button>
+</section>
+
+<div class="scallop" aria-hidden="true"></div>
+
+<section class="bg-ink px-6 pt-0 pb-12 text-center">
+  <div class="flex flex-wrap justify-center gap-8 pt-4 pb-10">
+    @for (item of techStack; track $index) {
+      <div class="h-16 w-16 rounded-full bg-cream/20"></div>
+    }
+  </div>
+
+  <p class="mx-auto max-w-3xl font-mono text-xs leading-relaxed text-cream/70 sm:text-sm">
+    Nullam tincidunt risus ut augue hendrerit, suscipit vestibulum justo venenatis. Nam sit amet orci
+    ante. Etiam varius sollicitudin ligula et pulvinar. Sed facilisis elementum ipsum sed malesuada.
+  </p>
+</section>

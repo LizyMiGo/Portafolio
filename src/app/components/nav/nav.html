@@ -1,0 +1,15 @@
+<header class="flex justify-center pt-10">
+  <div class="flex items-center gap-2">
+    <div
+      class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-rose/20 font-mono text-lg font-semibold text-rose ring-1 ring-rose/30"
+    >
+      J
+    </div>
+
+    <nav class="flex items-center gap-10 rounded-full bg-taupe px-10 py-4 font-mono text-sm text-cream">
+      @for (link of links; track link.href) {
+        <a [href]="link.href" class="transition-opacity hover:opacity-70">{{ link.label }}</a>
+      }
+    </nav>
+  </div>
+</header>

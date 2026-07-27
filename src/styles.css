@@ -1,1 +1,14 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+@source "./app/**/*.{html,ts}";
+
+@theme {
+  --color-cream: #ece2d3;
+  --color-ink: #1f2d38;
+  --color-taupe: #7d7461;
+  --color-rose: #c9887a;
+  --color-sage: #7fa89e;
+}
+
+body {
+  background-color: var(--color-cream);
+}
