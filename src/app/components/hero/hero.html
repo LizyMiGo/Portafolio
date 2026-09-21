@@ -23,13 +23,25 @@
 <div class="scallop" aria-hidden="true"></div>
 
 <section class="bg-ink px-6 pt-0 pb-12 text-center">
-  <div class="flex flex-wrap justify-center gap-8 pt-4 pb-10">
-    @for (item of techStack; track $index) {
-      <div class="h-16 w-16 rounded-full bg-cream/20"></div>
+  <div class="flex flex-wrap justify-center gap-6 pt-4 pb-10">
+    @for (tech of techStack; track tech.name) {
+      <div
+        class="flex h-16 w-16 items-center justify-center rounded-full bg-cream p-3.5"
+        [title]="tech.name"
+      >
+        @if (tech.imgSrc) {
+          <img [src]="tech.imgSrc" [alt]="tech.name" class="h-full w-full object-contain" />
+        } @else {
+          <svg viewBox="0 0 24 24" [attr.fill]="'#' + tech.hex" role="img">
+            <title>{{ tech.name }}</title>
+            <path [attr.d]="tech.path" />
+          </svg>
+        }
+      </div>
     }
   </div>
 
   <p class="mx-auto max-w-3xl font-mono text-xs leading-relaxed text-cream/70 sm:text-sm">
-    {{ copy().techTagline }}
+    {{ copy().techCaption }}
   </p>
 </section>

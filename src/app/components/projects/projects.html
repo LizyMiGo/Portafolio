@@ -1,0 +1,32 @@
+<section id="projects" class="bg-cream px-6 py-20">
+  <h2 class="text-center text-3xl font-bold text-rose sm:text-4xl">{{ heading() }}</h2>
+
+  <div class="mx-auto mt-12 flex max-w-5xl flex-col gap-8">
+    @for (project of projects; track project.slug; let i = $index) {
+      <a
+        [routerLink]="['/projects', project.slug]"
+        class="flex flex-col overflow-hidden rounded-[2rem] transition-opacity hover:opacity-90 sm:flex-row"
+      >
+        <div
+          [class]="
+            'flex flex-1 flex-col justify-between p-8 sm:p-10 ' + (i % 2 === 0 ? 'bg-taupe/15' : 'bg-taupe/30')
+          "
+        >
+          <div>
+            <h3 class="text-xl font-bold text-rose sm:text-2xl">{{ project.content[lang()].title }}</h3>
+            <p class="mt-4 text-sm leading-relaxed text-ink/80">{{ project.content[lang()].summary }}</p>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <span class="rounded-full bg-rose px-4 py-1.5 font-mono text-xs text-cream">{{
+              project.content[lang()].tag
+            }}</span>
+            <span class="font-mono text-xs text-ink/70">{{ project.company }} | {{ project.year }}</span>
+          </div>
+        </div>
+
+        <div class="min-h-[220px] flex-1 bg-white sm:min-h-0"></div>
+      </a>
+    }
+  </div>
+</section>
