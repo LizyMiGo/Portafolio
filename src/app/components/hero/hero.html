@@ -1,24 +1,23 @@
-<section class="bg-cream px-6 pt-16 pb-0 text-center">
-  <p class="font-mono text-sm text-ink/70">Hi! I&rsquo;m Joana</p>
+<section class="bg-cream px-6 pt-16 pb-24 text-center">
+  <p class="font-mono text-sm text-ink/70">{{ copy().greeting }}</p>
 
-  <h1 class="mx-auto mt-8 max-w-3xl text-4xl leading-tight font-bold sm:text-5xl">
-    <span class="text-rose">Lorem ipsum dolor sit amet, </span
-    ><span class="text-sage">consectetur adipiscing elit. </span
-    ><span class="text-ink">Vivamus mattis est sed velit facilisis, suscipit tincidunt ligula sodales.</span>
+  <h1 class="mx-auto mt-8 max-w-4xl text-4xl leading-tight font-bold sm:text-5xl">
+    <span class="text-ink">{{ copy().headingLead }}</span
+    ><span class="text-rose">{{ copy().headingHighlight }}</span
+    ><span class="text-sage">{{ copy().headingTail }}</span>
   </h1>
 
   <p class="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-ink/80">
-    Phasellus quis sapien ac velit ornare vehicula. Mauris egestas nisi erat, vel dictum nibh dictum
-    venenatis. Sed quis commodo sem. Vivamus tincidunt, orci quis porta tempor, orci lorem condimentum
-    augue, eget egestas magna risus at ante.
+    {{ copy().paragraph }}
   </p>
 
-  <button
-    type="button"
-    class="mt-10 rounded-full bg-rose px-8 py-3 font-mono text-sm text-cream transition-opacity hover:opacity-90"
+  <a
+    [href]="copy().cvUrl"
+    [download]="copy().cvFileName"
+    class="mt-10 inline-block rounded-full bg-rose px-8 py-3 font-mono text-sm text-cream transition-opacity hover:opacity-90"
   >
-    Resume
-  </button>
+    {{ copy().resume }}
+  </a>
 </section>
 
 <div class="scallop" aria-hidden="true"></div>
@@ -31,7 +30,6 @@
   </div>
 
   <p class="mx-auto max-w-3xl font-mono text-xs leading-relaxed text-cream/70 sm:text-sm">
-    Nullam tincidunt risus ut augue hendrerit, suscipit vestibulum justo venenatis. Nam sit amet orci
-    ante. Etiam varius sollicitudin ligula et pulvinar. Sed facilisis elementum ipsum sed malesuada.
+    {{ copy().techTagline }}
   </p>
 </section>
