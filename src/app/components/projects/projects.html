@@ -26,36 +26,7 @@
         </div>
 
         <div class="flex min-h-[220px] flex-1 flex-col items-center justify-center gap-6 bg-white p-6 sm:min-h-0 sm:p-8">
-          <ol class="grid w-full grid-cols-4">
-            @for (step of project.flow; track $index; let first = $first) {
-              <li
-                class="relative flex flex-col items-center gap-2 text-center"
-                [class]="
-                  first ? '' : 'before:absolute before:top-6 before:right-1/2 before:h-px before:w-full before:bg-rose/40'
-                "
-              >
-                <span
-                  class="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-cream text-rose ring-2 ring-rose/30"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.75"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="h-5 w-5"
-                    aria-hidden="true"
-                  >
-                    @for (d of icons[step.icon]; track $index) {
-                      <path [attr.d]="d" />
-                    }
-                  </svg>
-                </span>
-                <span class="text-[11px] leading-tight text-ink/70">{{ step.label[lang()] }}</span>
-              </li>
-            }
-          </ol>
+          <app-project-flow [steps]="project.flow" />
 
           <div class="flex flex-wrap justify-center gap-2">
             @for (metric of project.metrics[lang()]; track metric) {

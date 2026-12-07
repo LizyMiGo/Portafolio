@@ -1,0 +1,36 @@
+<ol class="grid w-full grid-cols-4">
+  @for (step of steps(); track $index; let first = $first) {
+    <li
+      class="relative flex flex-col items-center text-center"
+      [class]="
+        (large() ? 'gap-3 ' : 'gap-2 ') +
+        (first
+          ? ''
+          : large()
+            ? 'before:absolute before:top-8 before:right-1/2 before:h-px before:w-full before:bg-rose/40'
+            : 'before:absolute before:top-6 before:right-1/2 before:h-px before:w-full before:bg-rose/40')
+      "
+    >
+      <span
+        class="relative z-10 flex items-center justify-center rounded-full bg-cream text-rose ring-2 ring-rose/30"
+        [class]="large() ? 'h-16 w-16' : 'h-12 w-12'"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          [class]="large() ? 'h-7 w-7' : 'h-5 w-5'"
+          aria-hidden="true"
+        >
+          @for (d of icons[step.icon]; track $index) {
+            <path [attr.d]="d" />
+          }
+        </svg>
+      </span>
+      <span class="leading-tight text-ink/70" [class]="large() ? 'text-sm' : 'text-[11px]'">{{ step.label[lang()] }}</span>
+    </li>
+  }
+</ol>

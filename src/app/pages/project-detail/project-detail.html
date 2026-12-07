@@ -1,7 +1,112 @@
 <app-nav />
 
-<section class="bg-cream px-6 py-24 text-center">
-  <h1 class="text-3xl font-bold text-rose sm:text-4xl">{{ copy().heading }}</h1>
-  <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-ink/80">{{ copy().body }}</p>
-  <a routerLink="/" class="mt-8 inline-block font-mono text-sm text-rose hover:opacity-70">{{ copy().back }}</a>
-</section>
+@if (project(); as p) {
+  <header class="bg-cream px-6 pt-12 pb-16 sm:pt-16">
+    <div class="mx-auto max-w-4xl">
+      <a routerLink="/" fragment="projects" class="inline-block font-mono text-sm text-rose hover:opacity-70">{{
+        copy().back
+      }}</a>
+
+      <div class="mt-14 sm:mt-20">
+        <span class="inline-block rounded-full bg-rose px-4 py-1.5 font-mono text-xs text-cream">{{
+          p.content[lang()].tag
+        }}</span>
+      </div>
+      <h1 class="mt-4 text-3xl font-bold text-rose sm:text-4xl">{{ p.content[lang()].title }}</h1>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-ink/80 sm:text-base">{{ p.content[lang()].summary }}</p>
+
+      <dl class="mt-8 grid gap-4 text-sm sm:grid-cols-3">
+        <div>
+          <dt class="font-mono text-xs text-taupe">{{ copy().company }}</dt>
+          <dd class="mt-1 text-ink">{{ p.company }} · {{ p.detail.context[lang()] }}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-xs text-taupe">{{ copy().role }}</dt>
+          <dd class="mt-1 text-ink">{{ p.detail.role[lang()] }}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-xs text-taupe">{{ copy().stack }}</dt>
+          <dd class="mt-1 flex flex-wrap gap-1.5">
+            @for (t of p.tech; track t) {
+              <span class="rounded-full border border-ink/15 px-2.5 py-0.5 font-mono text-[11px] text-ink/60">{{ t }}</span>
+            }
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <section class="bg-taupe/15 px-6 py-16">
+    <div class="mx-auto max-w-4xl">
+      <h2 class="text-2xl font-bold text-rose">{{ copy().challenge }}</h2>
+      <div class="mt-4 max-w-3xl space-y-4">
+        @for (paragraph of p.detail.challenge[lang()]; track $index) {
+          <p class="text-sm leading-relaxed text-ink/80 sm:text-base">{{ paragraph }}</p>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream px-6 py-16">
+    <div class="mx-auto max-w-4xl">
+      <h2 class="text-2xl font-bold text-rose">{{ copy().solution }}</h2>
+
+      <div class="mt-10 rounded-[2rem] bg-white p-6 sm:p-10">
+        <app-project-flow [steps]="p.flow" [large]="true" />
+      </div>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        @for (block of p.detail.solution[lang()]; track block.title) {
+          <article class="rounded-[1.5rem] bg-taupe/15 p-6">
+            <h3 class="text-base font-bold text-ink">{{ block.title }}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink/80">{{ block.text }}</p>
+          </article>
+        }
+      </div>
+
+      @if (p.detail.extra; as extra) {
+        <article class="mt-6 rounded-[1.5rem] border-2 border-dashed border-rose/40 p-6">
+          <h3 class="text-base font-bold text-rose">{{ extra[lang()].title }}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink/80">{{ extra[lang()].text }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="bg-ink px-6 py-16">
+    <div class="mx-auto max-w-4xl">
+      <h2 class="text-2xl font-bold text-rose">{{ copy().results }}</h2>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        @for (result of p.detail.results[lang()]; track $index) {
+          <div class="rounded-[1.5rem] bg-cream/10 p-6">
+            <p class="text-4xl font-bold text-sage">{{ result.value }}</p>
+            <p class="mt-2 text-sm leading-relaxed text-cream/80">{{ result.label }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <nav class="bg-cream px-6 py-12">
+    <div class="mx-auto flex max-w-4xl flex-col justify-between gap-6 sm:flex-row">
+      <a [routerLink]="['/projects', previous().slug]" class="group max-w-xs">
+        <span class="font-mono text-xs text-taupe">← {{ copy().previous }}</span>
+        <span class="mt-1 block text-sm font-bold text-rose group-hover:opacity-70">{{
+          previous().content[lang()].title
+        }}</span>
+      </a>
+      <a [routerLink]="['/projects', next().slug]" class="group max-w-xs sm:text-right">
+        <span class="font-mono text-xs text-taupe">{{ copy().next }} →</span>
+        <span class="mt-1 block text-sm font-bold text-rose group-hover:opacity-70">{{
+          next().content[lang()].title
+        }}</span>
+      </a>
+    </div>
+  </nav>
+} @else {
+  <section class="bg-cream px-6 py-24 text-center">
+    <h1 class="text-3xl font-bold text-rose sm:text-4xl">{{ copy().notFoundTitle }}</h1>
+    <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-ink/80">{{ copy().notFoundBody }}</p>
+    <a routerLink="/" class="mt-8 inline-block font-mono text-sm text-rose hover:opacity-70">{{ copy().back }}</a>
+  </section>
+}
