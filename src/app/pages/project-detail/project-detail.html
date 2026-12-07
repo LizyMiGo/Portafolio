@@ -7,15 +7,15 @@
         copy().back
       }}</a>
 
-      <div class="mt-14 sm:mt-20">
+      <div appReveal class="mt-14 sm:mt-20">
         <span class="inline-block rounded-full bg-rose px-4 py-1.5 font-mono text-xs text-cream">{{
           p.content[lang()].tag
         }}</span>
       </div>
-      <h1 class="mt-4 text-3xl font-bold text-rose sm:text-4xl">{{ p.content[lang()].title }}</h1>
-      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-ink/80 sm:text-base">{{ p.content[lang()].summary }}</p>
+      <h1 appReveal [revealDelay]="100" class="mt-4 text-3xl font-bold text-rose sm:text-4xl">{{ p.content[lang()].title }}</h1>
+      <p appReveal [revealDelay]="200" class="mt-4 max-w-2xl text-sm leading-relaxed text-ink/80 sm:text-base">{{ p.content[lang()].summary }}</p>
 
-      <dl class="mt-8 grid gap-4 text-sm sm:grid-cols-3">
+      <dl appReveal [revealDelay]="300" class="mt-8 grid gap-4 text-sm sm:grid-cols-3">
         <div>
           <dt class="font-mono text-xs text-taupe">{{ copy().company }}</dt>
           <dd class="mt-1 text-ink">{{ p.company }} · {{ p.detail.context[lang()] }}</dd>
@@ -38,8 +38,8 @@
 
   <section class="bg-taupe/15 px-6 py-16">
     <div class="mx-auto max-w-4xl">
-      <h2 class="text-2xl font-bold text-rose">{{ copy().challenge }}</h2>
-      <div class="mt-4 max-w-3xl space-y-4">
+      <h2 appReveal class="text-2xl font-bold text-rose">{{ copy().challenge }}</h2>
+      <div appReveal [revealDelay]="100" class="mt-4 max-w-3xl space-y-4">
         @for (paragraph of p.detail.challenge[lang()]; track $index) {
           <p class="text-sm leading-relaxed text-ink/80 sm:text-base">{{ paragraph }}</p>
         }
@@ -49,15 +49,15 @@
 
   <section class="bg-cream px-6 py-16">
     <div class="mx-auto max-w-4xl">
-      <h2 class="text-2xl font-bold text-rose">{{ copy().solution }}</h2>
+      <h2 appReveal class="text-2xl font-bold text-rose">{{ copy().solution }}</h2>
 
-      <div class="mt-10 rounded-[2rem] bg-white p-6 sm:p-10">
+      <div appReveal class="mt-10 rounded-[2rem] bg-white p-6 sm:p-10">
         <app-project-flow [steps]="p.flow" [large]="true" />
       </div>
 
       <div class="mt-8 grid gap-4 sm:grid-cols-2">
-        @for (block of p.detail.solution[lang()]; track block.title) {
-          <article class="rounded-[1.5rem] bg-taupe/15 p-6">
+        @for (block of p.detail.solution[lang()]; track block.title; let i = $index) {
+          <article appReveal [revealDelay]="(i % 2) * 120" class="rounded-[1.5rem] bg-taupe/15 p-6">
             <h3 class="text-base font-bold text-ink">{{ block.title }}</h3>
             <p class="mt-2 text-sm leading-relaxed text-ink/80">{{ block.text }}</p>
           </article>
@@ -65,7 +65,7 @@
       </div>
 
       @if (p.detail.extra; as extra) {
-        <article class="mt-6 rounded-[1.5rem] border-2 border-dashed border-rose/40 p-6">
+        <article appReveal class="mt-6 rounded-[1.5rem] border-2 border-dashed border-rose/40 p-6">
           <h3 class="text-base font-bold text-rose">{{ extra[lang()].title }}</h3>
           <p class="mt-2 text-sm leading-relaxed text-ink/80">{{ extra[lang()].text }}</p>
         </article>
@@ -75,10 +75,10 @@
 
   <section class="bg-ink px-6 py-16">
     <div class="mx-auto max-w-4xl">
-      <h2 class="text-2xl font-bold text-rose">{{ copy().results }}</h2>
+      <h2 appReveal class="text-2xl font-bold text-rose">{{ copy().results }}</h2>
       <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         @for (result of p.detail.results[lang()]; track $index) {
-          <div class="rounded-[1.5rem] bg-cream/10 p-6">
+          <div appReveal [revealDelay]="$index * 120" class="rounded-[1.5rem] bg-cream/10 p-6">
             <p class="text-4xl font-bold text-sage">{{ result.value }}</p>
             <p class="mt-2 text-sm leading-relaxed text-cream/80">{{ result.label }}</p>
           </div>
@@ -89,13 +89,13 @@
 
   <nav class="bg-cream px-6 py-12">
     <div class="mx-auto flex max-w-4xl flex-col justify-between gap-6 sm:flex-row">
-      <a [routerLink]="['/projects', previous().slug]" class="group max-w-xs">
+      <a [routerLink]="['/projects', previous().slug]" appReveal class="group max-w-xs">
         <span class="font-mono text-xs text-taupe">← {{ copy().previous }}</span>
         <span class="mt-1 block text-sm font-bold text-rose group-hover:opacity-70">{{
           previous().content[lang()].title
         }}</span>
       </a>
-      <a [routerLink]="['/projects', next().slug]" class="group max-w-xs sm:text-right">
+      <a [routerLink]="['/projects', next().slug]" appReveal [revealDelay]="120" class="group max-w-xs sm:text-right">
         <span class="font-mono text-xs text-taupe">{{ copy().next }} →</span>
         <span class="mt-1 block text-sm font-bold text-rose group-hover:opacity-70">{{
           next().content[lang()].title

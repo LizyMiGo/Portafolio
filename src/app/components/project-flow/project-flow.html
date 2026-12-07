@@ -1,6 +1,8 @@
 <ol class="grid w-full grid-cols-4">
   @for (step of steps(); track $index; let first = $first) {
     <li
+      appReveal
+      [revealDelay]="$index * 120"
       class="relative flex flex-col items-center text-center"
       [class]="
         (large() ? 'gap-3 ' : 'gap-2 ') +
@@ -12,7 +14,7 @@
       "
     >
       <span
-        class="relative z-10 flex items-center justify-center rounded-full bg-cream text-rose ring-2 ring-rose/30"
+        class="relative z-10 flex items-center justify-center rounded-full bg-cream text-rose ring-2 ring-rose/30 transition-transform duration-300 group-hover:scale-110"
         [class]="large() ? 'h-16 w-16' : 'h-12 w-12'"
       >
         <svg

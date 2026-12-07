@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { Reveal } from '../../directives/reveal';
 import { Lang, LanguageService } from '../../services/language';
 
 interface AboutCopy {
@@ -30,7 +31,7 @@ const COPY: Record<Lang, AboutCopy> = {
 
 @Component({
   selector: 'app-about',
-  imports: [],
+  imports: [Reveal],
   templateUrl: './about.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

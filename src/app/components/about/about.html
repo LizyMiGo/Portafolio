@@ -1,7 +1,7 @@
 <section id="about" class="bg-ink px-6 py-20 text-center">
-  <h2 class="text-xl font-bold text-rose sm:text-2xl">{{ copy().heading }}</h2>
+  <h2 appReveal class="text-xl font-bold text-rose sm:text-2xl">{{ copy().heading }}</h2>
 
-  <div class="mx-auto mt-8 h-64 w-64 overflow-hidden rounded-[4rem] sm:h-80 sm:w-80 sm:rounded-[5rem] bg-cream/10">
+  <div appReveal [revealDelay]="120" class="mx-auto mt-8 h-64 w-64 overflow-hidden rounded-[4rem] sm:h-80 sm:w-80 sm:rounded-[5rem] bg-cream/10">
     <img
       src="/images/joana.jpg"
       [alt]="copy().photoAlt"
@@ -11,7 +11,7 @@
 
   <div class="mx-auto mt-8 max-w-xl space-y-4">
     @for (paragraph of copy().paragraphs; track $index) {
-      <p class="text-xs leading-relaxed text-cream/70 sm:text-sm">{{ paragraph }}</p>
+      <p appReveal [revealDelay]="$index * 120" class="text-xs leading-relaxed text-cream/70 sm:text-sm">{{ paragraph }}</p>
     }
   </div>
 </section>

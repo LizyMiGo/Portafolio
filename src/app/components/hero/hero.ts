@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { Reveal } from '../../directives/reveal';
 import { Lang, LanguageService } from '../../services/language';
 
 interface HeroCopy {
@@ -102,7 +103,7 @@ const TECH_STACK: readonly TechLogo[] = [
 
 @Component({
   selector: 'app-hero',
-  imports: [],
+  imports: [Reveal],
   templateUrl: './hero.html',
   styleUrl: './hero.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

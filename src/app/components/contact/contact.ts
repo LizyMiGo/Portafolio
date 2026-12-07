@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { Reveal } from '../../directives/reveal';
 import { Lang, LanguageService } from '../../services/language';
 
 interface ContactCopy {
@@ -37,7 +38,7 @@ const LINKS: readonly ContactLink[] = [
 
 @Component({
   selector: 'app-contact',
-  imports: [],
+  imports: [Reveal],
   templateUrl: './contact.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

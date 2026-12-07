@@ -12,3 +12,63 @@
 body {
   background-color: var(--color-cream);
 }
+
+/* Smooth anchor scrolling (the nav links jump between sections). */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scroll reveal: see directives/reveal.ts */
+.reveal {
+  opacity: 0;
+  transform: translateY(1.75rem);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Page transitions between routes (router `withViewTransitions`). */
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+::view-transition-old(root) {
+  animation: 0.25s ease both page-out;
+}
+::view-transition-new(root) {
+  animation: 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both page-in;
+}
+/* Keep the nav still while the rest of the page changes. */
+.site-nav {
+  view-transition-name: site-nav;
+}
+::view-transition-group(site-nav) {
+  animation-duration: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

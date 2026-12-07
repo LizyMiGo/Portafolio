@@ -1,32 +1,35 @@
 <section class="bg-cream px-6 pt-16 pb-24 text-center">
-  <p class="font-mono text-sm text-ink/70">{{ copy().greeting }}</p>
+  <p appReveal class="font-mono text-sm text-ink/70">{{ copy().greeting }}</p>
 
-  <h1 class="mx-auto mt-8 max-w-4xl text-4xl leading-tight font-bold sm:text-5xl">
+  <h1 appReveal [revealDelay]="120" class="mx-auto mt-8 max-w-4xl text-4xl leading-tight font-bold sm:text-5xl">
     <span class="text-ink">{{ copy().headingLead }}</span
     ><span class="text-rose">{{ copy().headingHighlight }}</span
     ><span class="text-sage">{{ copy().headingTail }}</span>
   </h1>
 
-  <p class="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-ink/80">
+  <p appReveal [revealDelay]="240" class="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-ink/80">
     {{ copy().paragraph }}
   </p>
 
-  <a
-    [href]="copy().cvUrl"
-    [download]="copy().cvFileName"
-    class="mt-10 inline-block rounded-full bg-rose px-8 py-3 font-mono text-sm text-cream transition-opacity hover:opacity-90"
-  >
-    {{ copy().resume }}
-  </a>
+  <div appReveal [revealDelay]="360" class="mt-10">
+    <a
+      [href]="copy().cvUrl"
+      [download]="copy().cvFileName"
+      class="inline-block rounded-full bg-rose px-8 py-3 font-mono text-sm text-cream transition duration-300 hover:-translate-y-0.5 hover:opacity-90 hover:shadow-lg"
+    >
+      {{ copy().resume }}
+    </a>
+  </div>
 </section>
 
 <div class="scallop" aria-hidden="true"></div>
 
 <section class="bg-ink px-6 pt-0 pb-12 text-center">
   <div class="flex flex-wrap justify-center gap-6 pt-4 pb-10">
-    @for (tech of techStack; track tech.name) {
+    @for (tech of techStack; track tech.name; let i = $index) {
+      <div appReveal [revealDelay]="i * 70">
       <div
-        class="flex h-16 w-16 items-center justify-center rounded-full bg-cream p-3.5"
+        class="flex h-16 w-16 items-center justify-center rounded-full bg-cream p-3.5 transition-transform duration-300 hover:-translate-y-1.5 hover:scale-110"
         [title]="tech.name"
       >
         @if (tech.imgSrc) {
@@ -38,10 +41,11 @@
           </svg>
         }
       </div>
+      </div>
     }
   </div>
 
-  <p class="mx-auto max-w-3xl font-mono text-xs leading-relaxed text-cream/70 sm:text-sm">
+  <p appReveal class="mx-auto max-w-3xl font-mono text-xs leading-relaxed text-cream/70 sm:text-sm">
     {{ copy().techCaption }}
   </p>
 </section>

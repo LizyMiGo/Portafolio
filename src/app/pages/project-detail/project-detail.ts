@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { Nav } from '../../components/nav/nav';
 import { ProjectFlow } from '../../components/project-flow/project-flow';
+import { Reveal } from '../../directives/reveal';
 import { PROJECTS } from '../../data/projects';
 import { Lang, LanguageService } from '../../services/language';
 
@@ -52,7 +53,7 @@ const COPY: Record<Lang, DetailCopy> = {
 
 @Component({
   selector: 'app-project-detail',
-  imports: [Nav, RouterLink, ProjectFlow],
+  imports: [Nav, RouterLink, ProjectFlow, Reveal],
   templateUrl: './project-detail.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -74,7 +75,7 @@ export class ProjectDetail {
     // Navigating between projects reuses this component, so reset the scroll position ourselves.
     effect(() => {
       this.slug();
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'instant' });
     });
   }
 }

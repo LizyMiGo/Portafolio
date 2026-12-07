@@ -1,11 +1,12 @@
 <section id="projects" class="bg-cream px-6 py-20">
-  <h2 class="text-center text-3xl font-bold text-rose sm:text-4xl">{{ heading() }}</h2>
+  <h2 appReveal class="text-center text-3xl font-bold text-rose sm:text-4xl">{{ heading() }}</h2>
 
   <div class="mx-auto mt-12 flex max-w-5xl flex-col gap-8">
     @for (project of projects; track project.slug; let i = $index) {
+      <div appReveal>
       <a
         [routerLink]="['/projects', project.slug]"
-        class="flex flex-col overflow-hidden rounded-[2rem] transition-opacity hover:opacity-90 sm:flex-row"
+        class="group flex flex-col overflow-hidden rounded-[2rem] transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:flex-row"
       >
         <div
           [class]="
@@ -41,6 +42,7 @@
           </div>
         </div>
       </a>
+      </div>
     }
   </div>
 </section>

@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { Lang, LanguageService } from '../../services/language';
 import { PROJECTS } from '../../data/projects';
+import { Reveal } from '../../directives/reveal';
 import { ProjectFlow } from '../project-flow/project-flow';
 
 const HEADING: Record<Lang, string> = {
@@ -11,7 +12,7 @@ const HEADING: Record<Lang, string> = {
 
 @Component({
   selector: 'app-projects',
-  imports: [RouterLink, ProjectFlow],
+  imports: [RouterLink, ProjectFlow, Reveal],
   templateUrl: './projects.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -1,14 +1,15 @@
 <section id="contact" class="bg-cream px-6 py-20 text-center">
-  <h2 class="text-xl font-bold text-rose sm:text-2xl">{{ copy().heading }}</h2>
+  <h2 appReveal class="text-xl font-bold text-rose sm:text-2xl">{{ copy().heading }}</h2>
 
   <div class="mx-auto mt-10 flex max-w-sm flex-col gap-4">
-    @for (link of links; track link.labelKey) {
+    @for (link of links; track link.labelKey; let i = $index) {
+      <div appReveal [revealDelay]="i * 120">
       @if (link.href) {
         <a
           [href]="link.href"
           [attr.target]="link.href.startsWith('http') ? '_blank' : null"
           [attr.rel]="link.href.startsWith('http') ? 'noopener' : null"
-          class="flex items-center justify-between rounded-full bg-taupe px-8 py-4 font-mono text-sm text-cream transition-opacity hover:opacity-90"
+          class="flex items-center justify-between rounded-full bg-taupe px-8 py-4 font-mono text-sm text-cream transition duration-300 hover:-translate-y-0.5 hover:opacity-90 hover:shadow-lg"
         >
           <span class="font-semibold">{{ label(link) }}</span>
           <span class="font-semibold underline underline-offset-2">{{ link.value }}</span>
@@ -21,6 +22,7 @@
           <span class="font-semibold">{{ link.value }}</span>
         </div>
       }
+      </div>
     }
   </div>
 </section>
