@@ -72,3 +72,23 @@ html {
     animation: none;
   }
 }
+
+/* About section decorations (see components/about) */
+@keyframes deco-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(12deg); }
+}
+@keyframes deco-twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(20deg); }
+}
+@keyframes deco-spin {
+  to { transform: rotate(360deg); }
+}
+.deco-float { animation: deco-float ease-in-out infinite; }
+.deco-twinkle { animation: deco-twinkle ease-in-out infinite; }
+.deco-spin { animation: deco-spin linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .deco-float, .deco-twinkle, .deco-spin { animation: none; }
+}
