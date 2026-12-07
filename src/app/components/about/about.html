@@ -1,9 +1,12 @@
 <section id="about" class="bg-ink px-6 py-20 text-center">
   <h2 class="text-xl font-bold text-rose sm:text-2xl">{{ copy().heading }}</h2>
 
-  <!-- Placeholder frame — Joana will provide an illustration/photo to place here. -->
-  <div class="mx-auto mt-8 flex h-48 w-48 items-center justify-center rounded-[3rem] bg-cream/10">
-    <span class="font-mono text-4xl font-semibold text-cream/40">J</span>
+  <div class="mx-auto mt-8 h-64 w-64 overflow-hidden rounded-[4rem] sm:h-80 sm:w-80 sm:rounded-[5rem] bg-cream/10">
+    <img
+      src="/images/joana.jpg"
+      [alt]="copy().photoAlt"
+      class="h-full w-full object-cover object-center"
+    />
   </div>
 
   <p class="mx-auto mt-8 max-w-xl text-xs leading-relaxed text-cream/70 sm:text-sm">
