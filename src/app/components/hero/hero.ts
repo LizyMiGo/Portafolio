@@ -25,7 +25,7 @@ const COPY: Record<Lang, HeroCopy> = {
     resume: 'Resume',
     techCaption:
       'Tools & Frameworks: PHP, Laravel, Angular, TypeScript, JavaScript, HTML5, CSS3 — Infrastructure & Cloud: AWS, Git.',
-    cvUrl: '/cv/joana-gomez-cv-en.pdf',
+    cvUrl: 'cv/joana-gomez-cv-en.pdf',
     cvFileName: 'joana-gomez-cv-en.pdf',
   },
   es: {
@@ -38,7 +38,7 @@ const COPY: Record<Lang, HeroCopy> = {
     resume: 'Currículum',
     techCaption:
       'Herramientas y Frameworks: PHP, Laravel, Angular, TypeScript, JavaScript, HTML5, CSS3 — Infraestructura y Cloud: AWS, Git.',
-    cvUrl: '/cv/joana-gomez-cv-es.pdf',
+    cvUrl: 'cv/joana-gomez-cv-es.pdf',
     cvFileName: 'joana-gomez-cv-es.pdf',
   },
 };
@@ -92,7 +92,7 @@ const TECH_STACK: readonly TechLogo[] = [
   },
   {
     name: 'AWS',
-    imgSrc: '/logos/aws.svg',
+    imgSrc: 'logos/aws.svg',
   },
   {
     name: 'Git',

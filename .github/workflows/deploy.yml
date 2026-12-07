@@ -1,0 +1,51 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # The site lives at https://lizymigo.github.io/Portafolio/, so every URL needs that prefix.
+      - run: npx ng build --configuration production --base-href /Portafolio/
+
+      # GitHub Pages has no SPA fallback: serving index.html as 404.html makes deep links
+      # such as /Portafolio/projects/... load the Angular app instead of a plain 404 page.
+      - run: cp dist/Portafolio/browser/index.html dist/Portafolio/browser/404.html
+
+      - run: touch dist/Portafolio/browser/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/Portafolio/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
