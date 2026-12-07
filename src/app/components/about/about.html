@@ -9,7 +9,9 @@
     />
   </div>
 
-  <p class="mx-auto mt-8 max-w-xl text-xs leading-relaxed text-cream/70 sm:text-sm">
-    {{ copy().paragraph }}
-  </p>
+  <div class="mx-auto mt-8 max-w-xl space-y-4">
+    @for (paragraph of copy().paragraphs; track $index) {
+      <p class="text-xs leading-relaxed text-cream/70 sm:text-sm">{{ paragraph }}</p>
+    }
+  </div>
 </section>
